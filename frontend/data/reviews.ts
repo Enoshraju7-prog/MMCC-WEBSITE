@@ -10,8 +10,36 @@ export const PLACE_ID = 'ChIJWwlCBNkpODoROIMxVQQbd2w'
 
 export const LEAVE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=${PLACE_ID}`
 
-// Only 4-5 star written reviews are shown. A scheduled browser agent checks for new entries every three days.
+// Only 4-5 star reviews are shown; star-only reviews use empty text and render a "Rated N stars" label. A scheduled browser agent checks for new entries every three days.
 export const REVIEWS: Review[] = [
+  {
+    id: 'g20261010-v-v-v-s-vijaykumar-vijay',
+    author: 'V V V S Vijaykumar (VIJAY)',
+    rating: 5,
+    text: '',
+    date: '2026-10-10',
+  },
+  {
+    id: 'g20261010-babu-rao-dimmula',
+    author: 'Babu Rao Dimmula',
+    rating: 5,
+    text: 'Very good service',
+    date: '2026-10-10',
+  },
+  {
+    id: 'g20261010-subash-bandaru',
+    author: 'subash bandaru',
+    rating: 5,
+    text: 'Good work',
+    date: '2026-10-10',
+  },
+  {
+    id: 'g20261008-mohd-shamim',
+    author: 'Mohd shamim',
+    rating: 5,
+    text: '',
+    date: '2026-10-08',
+  },
   {
     id: 'g20260929-swaroop-teja',
     author: 'Swaroop Teja',

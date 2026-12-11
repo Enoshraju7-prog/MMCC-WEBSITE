@@ -54,7 +54,7 @@ function ReviewCard({ review, isNew }: { review: import('@frontend/data/reviews'
         fontSize: '14px', lineHeight: 1.7,
         color: 'rgba(255,255,255,0.7)', margin: 0, flex: 1,
       }}>
-        &ldquo;{review.text}&rdquo;
+        {review.text ? <>&ldquo;{review.text}&rdquo;</> : <span style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.45)' }}>Rated {review.rating} stars on Google</span>}
       </p>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

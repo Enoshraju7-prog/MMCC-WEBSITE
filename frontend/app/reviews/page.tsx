@@ -60,7 +60,7 @@ function ReviewCard({ review, isNew }: { review: Review; isNew?: boolean }) {
           margin: 0,
         }}
       >
-        &ldquo;{review.text}&rdquo;
+        {review.text ? <>&ldquo;{review.text}&rdquo;</> : <span style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.45)' }}>Rated {review.rating} stars on Google</span>}
       </p>
 
       {/* Author + date */}
