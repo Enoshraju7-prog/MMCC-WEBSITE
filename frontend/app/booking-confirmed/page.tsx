@@ -65,7 +65,7 @@ export default function BookingConfirmedPage() {
         Your WhatsApp message is on its way to MM Car Care.
       </p>
 
-      {/* AI Call notification */}
+      {/* Confirmation notice */}
       <div style={{
         background: 'rgba(201,169,110,0.06)',
         border: '1px solid rgba(201,169,110,0.2)',
@@ -98,7 +98,7 @@ export default function BookingConfirmedPage() {
             color: '#C9A96E',
             marginBottom: '6px',
           }}>
-            AI Agent Calling You Now
+            We&apos;ll Confirm Shortly
           </div>
           <p style={{
             fontFamily: 'var(--font-dm-sans, sans-serif)',
@@ -107,9 +107,8 @@ export default function BookingConfirmedPage() {
             color: 'rgba(255,255,255,0.65)',
             margin: 0,
           }}>
-            You&apos;ll receive a call from{' '}
-            <strong style={{ color: '#fff' }}>+91 80715 79188</strong>.
-            Please pick up — it&apos;s MM Car Care&apos;s AI assistant confirming your booking details.
+            Our team will reply on WhatsApp to confirm your booking. Need us sooner? Call{' '}
+            <a href="tel:+919848377309" style={{ color: '#fff', fontWeight: 700 }}>9848377309</a>.
           </p>
         </div>
       </div>

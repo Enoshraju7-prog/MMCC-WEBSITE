@@ -64,7 +64,6 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
   const [selected, setSelected] = useState<string | null>(null)
   const [form, setForm] = useState({ name: '', phone: '', vehicle: '', message: '' })
   const [timeSlot, setTimeSlot] = useState<string | null>(null)
-  const [language, setLanguage] = useState<'en' | 'te'>('en')
 
   useLayoutEffect(() => {
     const backdrop = backdropRef.current
@@ -105,16 +104,7 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
     // 1. Open WhatsApp
     window.open(`https://wa.me/919848377309?text=${msg}`, '_blank')
 
-    // 2. Trigger AI callback (fire and forget)
-    if (form.phone) {
-      fetch('/api/callback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: form.name || 'Customer', phone: form.phone, language }),
-      }).catch(() => {})
-    }
-
-    // 3. Close modal then navigate to confirmation page
+    // 2. Close modal then navigate to confirmation page
     const backdrop = backdropRef.current
     const modal = modalRef.current
     if (!modal) { onClose(); router.push('/booking-confirmed'); return }
@@ -354,35 +344,6 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
                 onFocus={(e) => (e.target.style.borderColor = '#C9A96E')}
                 onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.12)')}
               />
-
-              {/* AI Call Language */}
-              <div style={{ marginTop: '4px', marginBottom: '16px' }}>
-                <span style={miniLabelStyle}>AI Call Language</span>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  {(['en', 'te'] as const).map(lang => (
-                    <button
-                      key={lang}
-                      type="button"
-                      onClick={() => setLanguage(lang)}
-                      style={{
-                        fontFamily: 'var(--font-space-mono, monospace)',
-                        fontSize: '10px',
-                        letterSpacing: '1px',
-                        textTransform: 'uppercase',
-                        padding: '8px 20px',
-                        borderRadius: '9999px',
-                        border: language === lang ? '1px solid #C9A96E' : '1px solid rgba(255,255,255,0.12)',
-                        background: language === lang ? 'rgba(201,169,110,0.12)' : 'transparent',
-                        color: language === lang ? '#C9A96E' : 'rgba(255,255,255,0.5)',
-                        cursor: 'pointer',
-                        transition: 'all 200ms ease',
-                      }}
-                    >
-                      {lang === 'en' ? 'English' : 'Telugu'}
-                    </button>
-                  ))}
-                </div>
-              </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <button

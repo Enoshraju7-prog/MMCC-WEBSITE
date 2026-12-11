@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import { useBooking } from '@frontend/contexts/booking-context'
-import { useCallback } from '@frontend/contexts/callback-context'
 
 const SECTIONS = ['home', 'services', 'about', 'contact']
 const MAPS_URL = 'https://maps.app.goo.gl/SRBWNggKuSY9ge8k7'
@@ -13,7 +12,6 @@ const MAPS_URL = 'https://maps.app.goo.gl/SRBWNggKuSY9ge8k7'
 export default function Nav() {
   const pathname = usePathname()
   const { open } = useBooking()
-  const { open: openCallback } = useCallback()
   const navRef = useRef<HTMLElement>(null)
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -87,7 +85,6 @@ export default function Nav() {
     ...navLinks,
     { label: 'Reviews', href: '/reviews', section: 'reviews' },
     { label: 'Blog', href: '/blog', section: 'blog' },
-    { label: 'AI Schedule', href: '/ai-call', section: 'ai-call' },
   ]
 
   const desktopLinkStyle = {
@@ -264,9 +261,12 @@ export default function Nav() {
                 zIndex: 300,
                 boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
               }}>
-                {/* AI Schedule option */}
-                <button
-                  onClick={() => { setCallOpen(false); openCallback() }}
+                {/* WhatsApp option */}
+                <a
+                  href="https://wa.me/919848377309?text=Hi%20MM%20Car%20Care!%20I%27d%20like%20to%20enquire%20about%20a%20service."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setCallOpen(false)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -276,6 +276,8 @@ export default function Nav() {
                     borderRadius: '6px',
                     background: 'rgba(201,169,110,0.07)',
                     border: '1px solid rgba(201,169,110,0.2)',
+                    textDecoration: 'none',
+                    boxSizing: 'border-box',
                     cursor: 'pointer',
                     marginBottom: '6px',
                     transition: 'background 150ms ease',
@@ -300,17 +302,17 @@ export default function Nav() {
                       color: '#C9A96E',
                       marginBottom: '1px',
                     }}>
-                      AI Schedule
+                      WhatsApp
                     </div>
                     <div style={{
                       fontFamily: 'var(--font-dm-sans, sans-serif)',
                       fontSize: '12px',
                       color: 'rgba(255,255,255,0.8)',
                     }}>
-                      We call you in seconds
+                      Chat with us now
                     </div>
                   </div>
-                </button>
+                </a>
 
                 <div style={{
                   fontFamily: 'var(--font-space-mono, monospace)',
@@ -399,9 +401,11 @@ export default function Nav() {
             </svg>
           </button>
 
-          {/* AI Schedule — desktop only */}
-          <Link
-            href="/ai-call"
+          {/* WhatsApp — desktop only */}
+          <a
+            href="https://wa.me/919848377309?text=Hi%20MM%20Car%20Care!%20I%27d%20like%20to%20enquire%20about%20a%20service."
+            target="_blank"
+            rel="noopener noreferrer"
             className="nav-ai-btn"
             style={{
               fontFamily: 'var(--font-space-mono, monospace)',
@@ -428,8 +432,8 @@ export default function Nav() {
               background: '#C9A96E', display: 'inline-block', flexShrink: 0,
               animation: 'nav-pulse 1.8s ease-in-out infinite',
             }} />
-            AI Schedule
-          </Link>
+            WhatsApp
+          </a>
 
           <button
             onClick={open}
@@ -574,40 +578,6 @@ export default function Nav() {
                     </div>
                   </div>
                 </a>
-
-                {/* AI Schedule */}
-                <button
-                  onClick={() => { setUtilOpen(false); openCallback() }}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: '12px',
-                    padding: '10px 12px', borderRadius: '7px',
-                    background: 'transparent', border: 'none', width: '100%',
-                    cursor: 'pointer', transition: 'background 150ms ease',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(201,169,110,0.07)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
-                >
-                  <div style={{
-                    width: '30px', height: '30px', borderRadius: '6px',
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                  }}>
-                    <span style={{
-                      width: '7px', height: '7px', borderRadius: '50%',
-                      background: '#C9A96E', display: 'block',
-                      animation: 'nav-pulse 1.8s ease-in-out infinite',
-                    }} />
-                  </div>
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontFamily: 'var(--font-space-mono, monospace)', fontSize: '9px', letterSpacing: '1.2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: '2px' }}>
-                      AI · Instant call
-                    </div>
-                    <div style={{ fontFamily: 'var(--font-dm-sans, sans-serif)', fontSize: '13px', fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>
-                      AI Schedule
-                    </div>
-                  </div>
-                </button>
 
                 {/* Reviews */}
                 <Link
@@ -819,7 +789,7 @@ export default function Nav() {
             <Link
               key={section}
               href={href}
-              onClick={section !== 'blog' && section !== 'reviews' && section !== 'ai-call'
+              onClick={section !== 'blog' && section !== 'reviews'
                 ? (e) => handleNavClick(e as React.MouseEvent, section)
                 : () => setMenuOpen(false)
               }
@@ -830,7 +800,7 @@ export default function Nav() {
                 textTransform: 'uppercase',
                 letterSpacing: '1px',
                 lineHeight: 1,
-                color: section === 'blog' || section === 'ai-call'
+                color: section === 'blog'
                   ? '#C9A96E'
                   : (isActive(section) ? '#C9A96E' : '#fff'),
                 textDecoration: 'none',
@@ -844,8 +814,10 @@ export default function Nav() {
           ))}
 
           <div style={{ marginTop: 'auto', paddingTop: '40px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link
-              href="/ai-call"
+            <a
+              href="https://wa.me/919848377309?text=Hi%20MM%20Car%20Care!%20I%27d%20like%20to%20enquire%20about%20a%20service."
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
               style={{
                 fontFamily: 'var(--font-space-mono, monospace)',
@@ -868,8 +840,8 @@ export default function Nav() {
                 background: '#C9A96E', display: 'inline-block',
                 animation: 'nav-pulse 1.8s ease-in-out infinite',
               }} />
-              AI Schedule
-            </Link>
+              WhatsApp
+            </a>
             <button
               onClick={() => { open(); setMenuOpen(false) }}
               style={{

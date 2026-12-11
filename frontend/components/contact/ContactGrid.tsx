@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -16,30 +16,11 @@ const HOURS = [
   { day: 'Sunday', time: 'Closed', open: false },
 ]
 
-const inp: React.CSSProperties = {
-  width: '100%',
-  background: '#111',
-  color: '#fff',
-  border: '1px solid rgba(255,255,255,0.1)',
-  borderRadius: '6px',
-  padding: '14px 16px',
-  fontFamily: 'var(--font-dm-sans, sans-serif)',
-  fontSize: '14px',
-  outline: 'none',
-  display: 'block',
-  transition: 'border-color 250ms ease',
-  marginBottom: '8px',
-}
-
 const placeholderStyle = `
-  .contact-inp::placeholder { color: rgba(255,255,255,0.7); }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 `
 
 export default function ContactGrid() {
-  const [form, setForm] = useState({ name: '', phone: '', language: 'en', vehicle: '', message: '' })
-  const [sent, setSent] = useState(false)
-  const [loading, setLoading] = useState(false)
   const sectionRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -402,7 +383,7 @@ export default function ContactGrid() {
               </a>
             </div>
 
-            {/* AI Callback form */}
+            {/* Call / WhatsApp */}
             <div>
               <div
                 style={{
@@ -414,170 +395,47 @@ export default function ContactGrid() {
                   marginBottom: '4px',
                 }}
               >
-                Request a Callback
+                Talk to Us
               </div>
               <p style={{ fontFamily: 'var(--font-dm-sans, sans-serif)', fontSize: '12px', color: 'rgba(255,255,255,0.4)', marginBottom: '20px', lineHeight: 1.5 }}>
-                Our AI agent calls you within seconds.
+                Call or WhatsApp us — we reply during working hours.
               </p>
-
-              {sent ? (
-                <div style={{ padding: '32px 0', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-big-shoulders, sans-serif)',
-                      fontSize: '48px',
-                      fontWeight: 400,
-                      lineHeight: 1,
-                      textTransform: 'uppercase',
-                      color: '#C9A96E',
-                      marginBottom: '16px',
-                    }}
-                  >
-                    Calling You Now.
-                  </div>
-                  <p style={{ fontFamily: 'var(--font-dm-sans, sans-serif)', fontSize: '14px', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', marginBottom: '12px' }}>
-                    {form.language === 'te'
-                      ? 'కొన్ని సెకన్లలో మీకు call వస్తుంది.'
-                      : 'You will receive a call within seconds.'}
-                  </p>
-                  <div style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    background: 'rgba(201,169,110,0.08)',
-                    border: '1px solid rgba(201,169,110,0.25)',
-                    borderRadius: '8px',
-                    padding: '12px 16px',
-                  }}>
-                    <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#C9A96E', flexShrink: 0, animation: 'pulse 1.5s infinite' }} />
-                    <p style={{ fontFamily: 'var(--font-space-mono, monospace)', fontSize: '11px', letterSpacing: '0.5px', color: '#C9A96E', margin: 0 }}>
-                      {form.language === 'te'
-                        ? '+1 (541) 981 6853 నుండి call వస్తుంది — దయచేసి తీసుకోండి, అది మేమే!'
-                        : 'Call coming from +1 (541) 981 6853 — please pick up, it\'s us!'}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  {/* Language toggle */}
-                  <div style={{ marginBottom: '8px' }}>
-                    <div style={{ fontFamily: 'var(--font-space-mono, monospace)', fontSize: '9px', letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', marginBottom: '8px' }}>
-                      Preferred Language
-                    </div>
-                    <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
-                      {[{ code: 'en', label: 'English' }, { code: 'te', label: 'తెలుగు' }].map((lang) => (
-                        <button
-                          key={lang.code}
-                          type="button"
-                          onClick={() => setForm((f) => ({ ...f, language: lang.code }))}
-                          style={{
-                            flex: 1,
-                            padding: '10px 0',
-                            background: form.language === lang.code ? '#C9A96E' : 'transparent',
-                            color: form.language === lang.code ? '#0a0a0a' : 'rgba(255,255,255,0.6)',
-                            border: `1px solid ${form.language === lang.code ? '#C9A96E' : 'rgba(255,255,255,0.15)'}`,
-                            borderRadius: '6px',
-                            fontFamily: 'var(--font-space-mono, monospace)',
-                            fontSize: '11px',
-                            letterSpacing: '0.8px',
-                            cursor: 'pointer',
-                            transition: 'all 200ms ease',
-                          }}
-                        >
-                          {lang.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <input
-                    className="contact-inp"
-                    style={inp}
-                    placeholder={form.language === 'te' ? 'మీ పేరు' : 'Your name'}
-                    value={form.name}
-                    onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    onFocus={(e) => (e.target.style.borderColor = '#C9A96E')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
-                  />
-                  <input
-                    className="contact-inp"
-                    style={inp}
-                    placeholder={form.language === 'te' ? 'ఫోన్ నంబర్' : 'Phone number'}
-                    value={form.phone}
-                    onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                    onFocus={(e) => (e.target.style.borderColor = '#C9A96E')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
-                  />
-                  <input
-                    className="contact-inp"
-                    style={inp}
-                    placeholder={form.language === 'te' ? 'వాహనం (ఐచ్ఛికం)' : 'Vehicle (optional)'}
-                    value={form.vehicle}
-                    onChange={(e) => setForm((f) => ({ ...f, vehicle: e.target.value }))}
-                    onFocus={(e) => (e.target.style.borderColor = '#C9A96E')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
-                  />
-                  <textarea
-                    className="contact-inp"
-                    style={{ ...inp, minHeight: '80px', resize: 'vertical', marginBottom: '16px' }}
-                    placeholder={form.language === 'te' ? 'సమస్య వివరించండి (ఐచ్ఛికం)' : 'Describe your issue (optional)'}
-                    value={form.message}
-                    onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                    onFocus={(e) => (e.target.style.borderColor = '#C9A96E')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
-                  />
-                  <button
-                    disabled={loading || !form.name || !form.phone}
-                    onClick={async () => {
-                      if (!form.name || !form.phone || loading) return
-                      setLoading(true)
-                      try {
-                        await fetch('/api/callback', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify(form),
-                        })
-                      } catch {
-                        // fail silently — customer still sees success
-                      } finally {
-                        setLoading(false)
-                        setSent(true)
-                      }
-                    }}
-                    style={{
-                      width: '100%',
-                      background: '#C9A96E',
-                      color: '#0a0a0a',
-                      border: '1px solid #C9A96E',
-                      borderRadius: '9999px',
-                      padding: '14px 24px',
-                      fontFamily: 'var(--font-space-mono, monospace)',
-                      fontSize: '12px',
-                      letterSpacing: '1.4px',
-                      textTransform: 'uppercase',
-                      transition: 'all 250ms ease',
-                      cursor: form.name && form.phone && !loading ? 'pointer' : 'default',
-                      opacity: form.name && form.phone && !loading ? 1 : 0.45,
-                    }}
-                    onMouseEnter={(e) => {
-                      if (form.name && form.phone && !loading) {
-                        e.currentTarget.style.background = 'transparent'
-                        e.currentTarget.style.color = '#C9A96E'
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (form.name && form.phone && !loading) {
-                        e.currentTarget.style.background = '#C9A96E'
-                        e.currentTarget.style.color = '#0a0a0a'
-                      }
-                    }}
-                  >
-                    {loading
-                      ? (form.language === 'te' ? 'కాల్ చేస్తున్నాము...' : 'Calling...')
-                      : (form.language === 'te' ? 'కాల్ కోసం అభ్యర్థించండి' : 'Call Me Now')}
-                  </button>
-                </div>
-              )}
+              <a
+                href="tel:+919848377309"
+                style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                  width: '100%', boxSizing: 'border-box',
+                  background: '#C9A96E', color: '#0a0a0a',
+                  border: '1px solid #C9A96E', borderRadius: '9999px',
+                  padding: '14px 24px', marginBottom: '10px',
+                  fontFamily: 'var(--font-space-mono, monospace)', fontSize: '12px',
+                  letterSpacing: '1.4px', textTransform: 'uppercase', textDecoration: 'none',
+                  transition: 'background 250ms ease, color 250ms ease',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#C9A96E' }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = '#C9A96E'; e.currentTarget.style.color = '#0a0a0a' }}
+              >
+                Call 9848377309
+              </a>
+              <a
+                href="https://wa.me/919848377309?text=Hi%20MM%20Car%20Care!%20I%27d%20like%20to%20enquire%20about%20a%20service."
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                  width: '100%', boxSizing: 'border-box',
+                  background: 'transparent', color: '#C9A96E',
+                  border: '1px solid #C9A96E', borderRadius: '9999px',
+                  padding: '14px 24px', marginBottom: '10px',
+                  fontFamily: 'var(--font-space-mono, monospace)', fontSize: '12px',
+                  letterSpacing: '1.4px', textTransform: 'uppercase', textDecoration: 'none',
+                  transition: 'background 250ms ease, color 250ms ease',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(201,169,110,0.1)' }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
+              >
+                WhatsApp Us
+              </a>
             </div>
           </div>
         </div>
